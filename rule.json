@@ -1,0 +1,148 @@
+[
+    
+    {
+        "name": "联防阶段",
+        "level": 5,
+        "music_list": [
+            "See you again",
+            "杂鱼"
+        ],
+        "when": "="
+    },
+    {
+        "name": "战斗阶段",
+        "level": 4,
+        "music_list": [
+            "AIZO",
+            "Operation Blade",
+            "Battleplan Extinguished Sins",
+            "旧火重燃"
+        ],
+        "when": "="
+    },
+    {
+        "name": "血少",
+        "level": 3,
+        "music_list": [
+            "雨爱",
+            "See you again"
+        ],
+        "when": "<="
+    },
+    {
+        "name": "阿戈尔",
+        "level": 2,
+        "music_list": [
+            "大地之盐",
+            "海愿"
+        ],
+        "when": "="
+    },
+    {
+        "name": "卡西米尔",
+        "level": 2,
+        "music_list": [
+            "Radiant",
+            "若不是砾突然闯进我生活"
+        ],
+        "when": "="
+    },
+    {
+        "name": "叙拉古",
+        "level": 2,
+        "music_list": [
+            "Thorns In You",
+            "狼之主"
+        ],
+        "when": "="
+    },
+    {
+        "name": "莱塔尼亚",
+        "level": 2,
+        "music_list": [
+            "双鹰旗下进行曲"
+        ],
+        "when": "="
+    },
+    {
+        "name": "伊比利亚",
+        "level": 2,
+        "music_list": [
+            "Sailing For"
+        ],
+        "when": "="
+    },
+    {
+        "name": "谢拉格",
+        "level": 2,
+        "music_list": [
+            "Follow Your Heart",
+            "四季冬"
+        ],
+        "when": "="
+    },
+    {
+        "name": "萨尔贡",
+        "level": 2,
+        "music_list": [
+            "Mystic Light Quest",
+            "大巴扎午后"
+        ],
+        "when": "="
+    },
+    {
+        "name": "乌萨斯",
+        "level": 2,
+        "music_list": [
+            "咯秋莎",
+            "莫斯科郊外的晚上",
+            "神圣的战争"
+        ],
+        "when": "="
+    },
+    {
+        "name": "维多利亚",
+        "level": 2,
+        "music_list": [
+            "Snow Parade",
+            "Spark for Dream"
+        ],
+        "when": "="
+    },
+    {
+        "name": "炎",
+        "level": 2,
+        "music_list": [
+            "云宫讯音",
+            "秦王破阵乐",
+            "十面埋伏",
+            "铁花飞"
+        ],
+        "when": "="
+    },
+    {
+        "name": "整备阶段",
+        "level": 1,
+        "music_list": [
+            "All by My Design",
+            "Find Me"
+        ],
+        "when": "="
+    },
+    {
+        "name": "模拟中断",
+        "level": 0,
+        "music_list": [
+            "See you again"
+        ],
+        "when": "="
+    },
+    {
+        "name": "模拟完成",
+        "level": 0,
+        "music_list": [
+            "卫戍协议胜利结算"
+        ],
+        "when": "="
+    }
+]
