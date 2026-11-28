@@ -2,16 +2,43 @@ import os
 import random
 from time import sleep
 import sys
+import shutil
 import pathlib
 import pytesseract,cv2,json
 from pynput import mouse
 import shot,audio,states
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
 if getattr(sys, "frozen", False):
     BASE_DIR = pathlib.Path(sys.executable).resolve().parent
 else:
     BASE_DIR = pathlib.Path(__file__).resolve().parent
 os.chdir(BASE_DIR)
+
+def find_tesseract():
+    """优先用随包分发的 tesseract，其次系统安装。"""
+    local = BASE_DIR / "tesseract" / "tesseract.exe"
+    if local.is_file():
+        return local
+    exe = shutil.which("tesseract")
+    if exe:
+        return pathlib.Path(exe)
+    for p in (r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+              r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"):
+        if pathlib.Path(p).is_file():
+            return pathlib.Path(p)
+    return None
+
+
+_tcmd = find_tesseract()
+if _tcmd is None:
+    print("未找到 Tesseract。请把 tesseract 文件夹放在程序旁边，或先安装 Tesseract-OCR。")
+    input("按回车退出")
+    raise SystemExit(1)
+
+pytesseract.pytesseract.tesseract_cmd = str(_tcmd)
+os.environ["TESSDATA_PREFIX"] = str(_tcmd.parent / "tessdata")
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")   # 单线程：小图识别更快，也更省 CPU
+
 bgm=audio.Bgm()
 sensorsList=list()
 ruleList=list()
