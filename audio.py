@@ -1,12 +1,14 @@
 import pathlib
 import shutil
 import subprocess
-
+import sys
 import pygame
 
-BASE_DIR = pathlib.Path(__file__).resolve().parent
+if getattr(sys, "frozen", False):
+    BASE_DIR = pathlib.Path(sys.executable).resolve().parent
+else:
+    BASE_DIR = pathlib.Path(__file__).resolve().parent
 MUSIC_DIR = BASE_DIR / "music"
-
 PLAYABLE = (".ogg", ".wav", ".mp3", ".flac")
 CONVERT_FROM = (".m4a", ".aac", ".wma")
 

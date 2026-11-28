@@ -1,11 +1,17 @@
 import os
 import random
 from time import sleep
-
+import sys
+import pathlib
 import pytesseract,cv2,json
 from pynput import mouse
 import shot,audio,states
 pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+if getattr(sys, "frozen", False):
+    BASE_DIR = pathlib.Path(sys.executable).resolve().parent
+else:
+    BASE_DIR = pathlib.Path(__file__).resolve().parent
+os.chdir(BASE_DIR)
 bgm=audio.Bgm()
 sensorsList=list()
 ruleList=list()
