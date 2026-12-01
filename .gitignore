@@ -13,3 +13,5 @@ dist/
 
 # 音乐库（体积大，不进仓库）
 music/
+logs/
+photos/

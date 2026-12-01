@@ -1,8 +1,11 @@
 #该文件用于识别屏幕分辨率并截图
-import dxcam,ctypes,time,log,os
+import dxcam,ctypes,time,log,os,sys
 import cv2
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, "frozen", False):          # PyInstaller 打包后
+    BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PHOTOS_DIR = os.path.join(BASE_DIR, "photos")
 
 def get_screen_size():
