@@ -1,6 +1,6 @@
 #该文件用于识别屏幕分辨率并截图
-import dxcam,ctypes
-
+import dxcam,ctypes,time,log
+import cv2
 def get_screen_size():
     # 1) 先声明进程 DPI 感知，否则拿到的可能是缩放后的逻辑分辨率
     try:
@@ -19,8 +19,17 @@ def get_screen_size():
 def main():
     cam = dxcam.create(output_color='BGR')
     dpi=get_screen_size()
-    frame = cam.grab(region=(0, 0, dpi[0], dpi[1]))
-    # cv2.imwrite("shot.png", frame)
+    frame = None
+    for _ in range(10):
+        frame = cam.grab(region=(0, 0, dpi[0], dpi[1]))
+        if frame is not None:
+            break
+        time.sleep(0.01)
+
+    if frame is None:
+        log.warning("抓取失败，frame 为空")
+        return None
+    cv2.imwrite("shot.png", frame)
     #cv2.imwrite("shot.png", frame)
     # print(frame.shape)
     return frame

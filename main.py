@@ -7,6 +7,12 @@ import pathlib
 import pytesseract,cv2,json
 from pynput import mouse
 import shot,audio,states
+from log import setup_logging, install_excepthook
+
+log = setup_logging()
+install_excepthook(log)
+
+log.info("=== 启动 ===")
 
 if getattr(sys, "frozen", False):
     BASE_DIR = pathlib.Path(sys.executable).resolve().parent
@@ -56,7 +62,8 @@ def sensors_readwrite(mod):
             file = open(filename, "r", encoding="utf-8")
             sensorsList = json.load(file)
             for i in sensorsList:
-                print(i)
+                #print(i)
+                log.debug("读取截图区域配置: %s", i)
             file.close()
             return None
     elif mod == 'a':
@@ -137,7 +144,8 @@ def rule_readwrite(mod):#mod=r:读取，mod=a:写入,mod=d:删除
             with open(filename, "r", encoding="utf-8") as file:
                 ruleList = json.load(file)
                 for i in ruleList:
-                    print(i)
+                    # print(i)
+                    log.debug("读取规则配置: %s", i)
                 return None
     elif mod == 'a':
         if not os.path.exists(filename) or os.path.getsize(filename) == 0:
@@ -247,12 +255,14 @@ _state = None
 def main():
     global _state
     frame = shot.main()
-    if _state is None:
-        _state = states.State(sensorsList, ruleList, frame)
-    else:
-        _state.frame = frame          # 只更新画面
-    music(_state.state())
-
+    try:
+        if _state is None:
+             _state = states.State(sensorsList, ruleList, frame)
+        else:
+            _state.frame = frame          # 只更新画面
+            music(_state.state())
+    except Exception:
+        log.exception("处理一帧失败")
 
 if __name__ =='__main__':
     audio.preconvert_all()  # ← 首次运行会转码，之后秒过

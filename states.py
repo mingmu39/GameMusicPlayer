@@ -1,5 +1,10 @@
 import cv2,pytesseract,random
 import numpy as np
+import logging
+import time
+
+log = logging.getLogger("gmp.state")
+
 class State:
     def __init__(self,sensors_list,rules_list,frame):
         self.sensors_list=sensors_list
@@ -27,7 +32,10 @@ class State:
                     except:
                         break
                     if sensor['type']=='char':
+                        t0 = time.perf_counter()
                         text = pytesseract.image_to_string(img, lang="chi_sim+eng", config="--psm 7")
+                        cost = (time.perf_counter() - t0) * 1000
+                        log.debug("OCR sensor=%s box=%s expect=%r 原文=%r 耗时=%.0fms",sensor['name'], sensor['DPI'], sensor.get('expect'), text, cost,)
                         if self.check(sensor,rule,text):
                             print("运算符合")
                             if self.rule_name != rule['name']:
@@ -35,16 +43,20 @@ class State:
                                 music_name = random.choice(rule['music_list'])
                                 if self.musicname != music_name:
                                     self.musicname = music_name
-                                    print('音乐名:' + self.musicname)
+                                    log.info("命中 rule=%s level=%s -> 音乐=%s", rule['name'], rule['level'], self.musicname)
                                     return self.musicname
                                 else:
                                     return None
                             else:
                                 return None
                         else:
+                            log.warning("未命中 sensor=%s 原文=%r", sensor['name'], text)
                             break
                     elif sensor['type'] == 'ch':
+                        t0 = time.perf_counter()
                         text= pytesseract.image_to_string(img, lang="chi_sim+eng", config="--psm 7")
+                        cost = (time.perf_counter() - t0) * 1000
+                        log.debug("OCR sensor=%s box=%s expect=%r 原文=%r 耗时=%.0fms",sensor['name'], sensor['DPI'], sensor.get('expect'), text, cost)
                         if self.check(sensor,rule,text):
                             print("运算符合")
                             if self.rule_name != rule['name']:
@@ -52,16 +64,20 @@ class State:
                                 music_name = random.choice(rule['music_list'])
                                 if self.musicname != music_name:
                                     self.musicname = music_name
-                                    print('音乐名:' + self.musicname)
+                                    log.info("命中 rule=%s level=%s -> 音乐=%s", rule['name'], rule['level'], self.musicname)
                                     return self.musicname
                                 else:
                                     return None
                             else:
                                 return None
                         else:
+                            log.warning("未命中 sensor=%s 原文=%r", sensor['name'], text)
                             break
                     elif sensor['type'] == 'int':
+                        t0 = time.perf_counter()
                         text=pytesseract.image_to_string(img, lang="eng", config="--psm 7")
+                        cost = (time.perf_counter() - t0) * 1000
+                        log.debug("OCR sensor=%s box=%s expect=%r 原文=%r 耗时=%.0fms",sensor['name'], sensor['DPI'], sensor.get('expect'), text, cost)
                         if self.check(sensor,rule,text):
                             print("运算符合")
                             if self.rule_name != rule['name']:
@@ -69,13 +85,14 @@ class State:
                                 music_name = random.choice(rule['music_list'])
                                 if self.musicname != music_name:
                                     self.musicname = music_name
-                                    print('音乐名:' + self.musicname)
+                                    log.info("命中 rule=%s level=%s -> 音乐=%s", rule['name'], rule['level'], self.musicname)
                                     return self.musicname
                                 else:
                                     return None
                             else:
                                 return None
                         else:
+                            log.warning("未命中 sensor=%s 原文=%r", sensor['name'], text)
                             break
                     else:
                         break
