@@ -99,7 +99,7 @@
 
 - **10 个盟约共用同一块区域**，只是期望文字不同——这正是「一条规则对应一个传感器」这套模型能工作的原因：同一块屏幕区域可以被多个规则分别检查。
 - **坐标基于 2560×1440 分辨率、100% 显示缩放**。换分辨率或开了 125%/150% 缩放，需要重新框选。
-- 内置的只是**传感器**（看哪里、期望什么）。**规则（看到什么就放什么歌）需要你自己配**——每个人的歌单不一样。
+- 内置的只是**传感器**（看哪里、期望什么）。**规则（看到什么就放什么歌）需要你自己配**——每个人的歌单不一样，但也内置了一些已经配置好的音乐供你直接食用
 
 ---
 
@@ -134,27 +134,12 @@ python -m venv .venv
 python -m pip install opencv-python numpy pytesseract pynput dxcam pygame
 ```
 
-**Tesseract** 装完后确认语言包在位：
-
-```cmd
-C:\Program Files\Tesseract-OCR\tesseract.exe --list-langs
-```
-
-应该能看到 `chi_sim` 和 `eng`。如果没有，从 [tessdata](https://github.com/tesseract-ocr/tessdata_fast) 下载对应的 `.traineddata` 放进 `C:\Program Files\Tesseract-OCR\tessdata\`。
-
-代码里的路径在 `main.py` / `main2.py` 第 8 行：
-
-```python
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-```
-
-装在别的位置就改这里。
-
----
-
 ## 快速开始
 
-### 1. 准备音乐
+### 1.压缩包
+直接在Releases中下载**压缩包**即可直接使用，也可以按照如下方式进行配置
+
+### 2. 准备音乐
 
 把歌丢进 `music/`，**文件名就是音乐名**（不带扩展名）：
 
@@ -168,11 +153,11 @@ music/
 
 `.m4a` 也可以直接放，启动时会自动转成 `.ogg`（需要 ffmpeg 在 PATH 里）。
 
-### 2. 启动
+### 3. 启动
 
 双击**run.bat**即可
 
-### 3. 菜单操作
+### 4. 菜单操作
 
 ```
 请输入操作（a：截图区域设置，b：规则设置，r:运行，q:退出）:
@@ -189,7 +174,7 @@ music/
 
 **增加规则**时，会依次问：生效的传感器名、优先级（0–10000，越大越优先）、音乐名列表（输入 `q` 结束）。
 
-### 4. 运行时的输出
+### 5. 运行时的输出
 
 每帧会打印：
 
@@ -307,6 +292,8 @@ GameMusicPlayer/
 ├── sensors.json       # 截图区域与期望值（内置卫戍协议）
 ├── rule.json          # 规则表（内置卫戍协议）
 ├── music/             # 音乐库
+├── logs/              # 日志
+├── photos/            # 截取的照片（记得删）
 └── .venv/             # 虚拟环境
 ```
 
